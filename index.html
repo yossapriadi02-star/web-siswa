@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Input Data Siswa</title>
+  </head>
+  <body>
+    <h2>Form Data Siswa</h2>
+
+    <form id="formSiswa">
+      <label>NISN</label><br />
+      <input type="text" id="nisn" /><br /><br />
+
+      <label>Nama</label><br />
+      <input type="text" id="nama" /><br /><br />
+
+      <label>Jenis Kelamin</label><br />
+      <select id="jk">
+        <option value="LK">Laki-Laki</option>
+        <option value="PR">Perempuan</option></select
+      ><br /><br />
+
+      <label>Tempat Lahir</label><br />
+      <input type="text" id="tempat_lahir" /><br /><br />
+
+      <label>Tanggal Lahir</label><br />
+      <input type="date" id="tanggal_lahir" /><br /><br />
+
+      <button type="submit">Simpan</button>
+    </form>
+
+    <script>
+      const URL =
+        "https://script.google.com/macros/s/AKfycbwtYKXJ-9j0O-_ayiPTzZoubJI8p_geZrDNsVwuaK6shmcGeiOm0cJmomTKydjqW_mK/exec";
+
+      document
+        .getElementById("formSiswa")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          let data = {
+            nisn: document.getElementById("nisn").value,
+            nama: document.getElementById("nama").value,
+            jk: document.getElementById("jk").value,
+            tempat_lahir: document.getElementById("tempat_lahir").value,
+            tanggal_lahir: document.getElementById("tanggal_lahir").value,
+          };
+
+          fetch(URL, {
+            method: "POST",
+            body: JSON.stringify(data),
+          })
+            .then((r) => r.json())
+            .then((res) => {
+              alert("Data berhasil disimpan");
+
+              document.getElementById("formSiswa").reset();
+            });
+        });
+    </script>
+  </body>
+</html>
